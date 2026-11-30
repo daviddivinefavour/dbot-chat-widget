@@ -1,0 +1,264 @@
+/*
+ * Default theming surface. Every variable here is declared on .dbot-widget-root
+ * itself (not :root) so it stays scoped to the widget's own subtree and can't
+ * collide with a consumer's global CSS variables. Override via the `theme` prop
+ * (applied as inline styles on this same element) or by targeting a tenant's own
+ * `className` in an ordinary stylesheet — both read/write this same surface.
+ */
+.dbot-widget-root {
+  --dbot-color-primary: #2563eb;
+  --dbot-gradient: none;
+  --dbot-color-primary-contrast: #ffffff;
+  --dbot-color-surface: #ffffff;
+  --dbot-color-surface-alt: #f1f1f1;
+  --dbot-color-text: #111111;
+  --dbot-color-text-muted: #6b7280;
+  --dbot-color-border: #dddddd;
+  --dbot-radius: 12px;
+  --dbot-radius-bubble: 16px;
+  --dbot-font-family: inherit;
+  --dbot-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --dbot-z-index: 2147483000;
+  --dbot-launcher-size: 56px;
+
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: var(--dbot-z-index);
+  font-family: var(--dbot-font-family);
+  color: var(--dbot-color-text);
+  line-height: 1.4;
+}
+
+.dbot-widget-root *,
+.dbot-widget-root *::before,
+.dbot-widget-root *::after {
+  box-sizing: border-box;
+}
+
+.dbot-launcher {
+  position: relative;
+  width: var(--dbot-launcher-size);
+  height: var(--dbot-launcher-size);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dbot-color-primary-contrast);
+  background: var(--dbot-gradient, var(--dbot-color-primary));
+  box-shadow: var(--dbot-shadow);
+}
+
+.dbot-launcher img,
+.dbot-launcher svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dbot-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dbot-panel {
+  position: absolute;
+  bottom: calc(var(--dbot-launcher-size) + 12px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 480px;
+  max-height: calc(100vh - 160px);
+  background: var(--dbot-color-surface);
+  border-radius: var(--dbot-radius);
+  box-shadow: var(--dbot-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dbot-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--dbot-gradient, var(--dbot-color-primary));
+  color: var(--dbot-color-primary-contrast);
+}
+
+.dbot-panel-header img {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.dbot-panel-header-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.dbot-panel-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.dbot-message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dbot-message {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: var(--dbot-radius-bubble);
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dbot-message--user {
+  align-self: flex-end;
+  background: var(--dbot-color-primary);
+  color: var(--dbot-color-primary-contrast);
+}
+
+.dbot-message--bot {
+  align-self: flex-start;
+  background: var(--dbot-color-surface-alt);
+  color: var(--dbot-color-text);
+  border: 1px solid var(--dbot-color-border);
+}
+
+.dbot-citations {
+  font-size: 11px;
+  color: var(--dbot-color-text-muted);
+  margin-top: 4px;
+}
+
+.dbot-status-banner {
+  font-size: 12px;
+  color: var(--dbot-color-text-muted);
+  padding: 6px 12px;
+  border-top: 1px solid var(--dbot-color-border);
+}
+
+.dbot-typing-indicator {
+  align-self: flex-start;
+  display: flex;
+  gap: 3px;
+  padding: 8px 12px;
+}
+
+.dbot-typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dbot-color-text-muted);
+  animation: dbot-typing-bounce 1.2s infinite ease-in-out;
+}
+
+.dbot-typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dbot-typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dbot-typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.dbot-decline-row {
+  padding: 0 12px 8px;
+}
+
+.dbot-decline-btn {
+  background: none;
+  border: 1px solid var(--dbot-color-border);
+  color: var(--dbot-color-text-muted);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.dbot-decline-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dbot-input-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--dbot-color-border);
+}
+
+.dbot-input-form textarea {
+  flex: 1;
+  /* Without this, a flex item won't shrink below its content's intrinsic
+     width — the textarea would refuse to shrink to fit, overflowing the
+     row and pushing the Send button past the panel's edge (clipped by the
+     panel's own overflow: hidden rather than actually resizing). */
+  min-width: 0;
+  resize: none;
+  border: 1px solid var(--dbot-color-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  max-height: 80px;
+}
+
+.dbot-input-form button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--dbot-color-primary);
+  color: var(--dbot-color-primary-contrast);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dbot-input-form button:disabled {
+  background: var(--dbot-color-text-muted);
+  cursor: not-allowed;
+}

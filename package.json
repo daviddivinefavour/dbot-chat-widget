@@ -1,0 +1,15 @@
+{
+  "name": "dbot-chat-widget-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Source repo for @deckforgeltd/chat-sdk and @deckforgeltd/chat-widget-react — not itself published.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

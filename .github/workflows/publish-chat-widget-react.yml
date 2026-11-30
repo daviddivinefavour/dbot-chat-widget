@@ -1,0 +1,32 @@
+name: Publish @deckforgeltd/chat-widget-react
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write # required for npm Trusted Publishing (OIDC) — no npm token stored anywhere
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.14.0' # npm Trusted Publishing requires npm >= 11.5.1, bundled from this Node version
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      # chat-widget-react depends on chat-sdk (a real npm dependency, not bundled) — it
+      # needs chat-sdk's dist/ built locally for the workspace-linked type/module
+      # resolution to work, even though this workflow only publishes chat-widget-react.
+      # Publish chat-sdk itself via the separate publish-chat-sdk.yml workflow.
+      - run: npm run build --workspace=packages/chat-sdk
+      - run: npm run build --workspace=packages/chat-widget-react
+
+      - run: npm test --workspace=packages/chat-widget-react
+
+      - run: npm publish --workspace=packages/chat-widget-react --access public

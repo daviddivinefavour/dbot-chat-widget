@@ -1,0 +1,30 @@
+name: Publish @deckforgeltd/chat-sdk
+
+# Manual trigger only — this is a low-frequency, deliberate release action,
+# not something that should fire on every push. Bump packages/chat-sdk's
+# version first, commit, then run this from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write # required for npm Trusted Publishing (OIDC) — no npm token stored anywhere
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.14.0' # npm Trusted Publishing requires npm >= 11.5.1, bundled from this Node version
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      - run: npm run build --workspace=packages/chat-sdk
+
+      - run: npm test --workspace=packages/chat-sdk
+
+      - run: npm publish --workspace=packages/chat-sdk --access public

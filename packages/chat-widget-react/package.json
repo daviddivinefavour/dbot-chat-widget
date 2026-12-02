@@ -3,6 +3,11 @@
   "version": "0.1.1",
   "description": "Drop-in React chat widget for a dbot-powered support bot — wraps @deckforgeltd/chat-sdk, ships with its own theming system",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daviddivinefavour/dbot-chat-widget.git",
+    "directory": "packages/chat-widget-react"
+  },
   "publishConfig": {
     "access": "public"
   },

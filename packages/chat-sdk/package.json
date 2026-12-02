@@ -1,8 +1,13 @@
 {
   "name": "@deckforgeltd/chat-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Client-facing chat SDK for embedding a dbot-powered support widget into a tenant's product",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daviddivinefavour/dbot-chat-widget.git",
+    "directory": "packages/chat-sdk"
+  },
   "publishConfig": {
     "access": "public"
   },

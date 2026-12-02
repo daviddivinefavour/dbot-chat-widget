@@ -15,8 +15,15 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: '22.14.0' # npm Trusted Publishing requires npm >= 11.5.1, bundled from this Node version
+          node-version: '22.14.0'
           registry-url: 'https://registry.npmjs.org'
+
+      # Node 22.14.0's bundled npm predates 11.5.1 (the minimum for Trusted
+      # Publishing/OIDC) — without this, npm publish silently skips the OIDC
+      # exchange and falls back to unauthenticated, which the registry
+      # reports as a misleading 404 rather than a real auth error.
+      - run: npm install -g npm@latest
+      - run: npm --version
 
       - run: npm ci
 

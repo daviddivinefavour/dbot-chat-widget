@@ -1,6 +1,6 @@
 {
   "name": "@deckforgeltd/chat-widget-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drop-in React chat widget for a dbot-powered support bot — wraps @deckforgeltd/chat-sdk, ships with its own theming system",
   "license": "MIT",
   "publishConfig": {
